@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chahindi Mbiu Muluda - Chess Coach | Mombasa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-image: url('https://res.cloudinary.com/dfmpym7ed/image/upload/v1765965644/unnamed_8_r8lxwu.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+        header {
+            text-align: center;
+            color: white;
+            padding: 60px 0;
+        }
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #ffd700;
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        .contact {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .stat h3 {
+            color: #ffd700;
+            font-size: 1.8em;
+        }
+        .stat p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 40px 0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .service {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+        .service:hover {
+            transform: translateY(-5px);
+        }
+        .achievements {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .achievement {
+            background: linear-gradient(135deg, #ffd700, #ffed4a);
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .link-btn {
+            background: #2c3e50;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .link-btn:hover {
+            background: #ffd700;
+            color: #2c3e50;
+            transform: translateY(-2px);
+        }
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, #ffd700, #ffed4a);
+            color: #2c3e50;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+        .phone-link {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.5em;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .phone-link:hover {
+            color: #1a252f;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .stats { gap: 15px; }
+            .stat h3 { font-size: 1.5em; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <header>
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598260/IMG_20250816_141244_197_z5kcdo.jpg" alt="Coach Chahindi Mbiu Muluda" class="profile-img">
+            <h1>Chahindi Mbiu Muluda</h1>
+            <p class="subtitle">Expert Chess Coach | 30+ Years Experience | FIDE 1815</p>
+            <div class="contact">
+                📞 WhatsApp: <a href="tel:+254722674633" class="phone-link">+254 722 674 633</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <h3>1815</h3>
+                    <p>FIDE Classical Rating</p>
+                </div>
+                <div class="stat">
+                    <h3>10815023</h3>
+                    <p>FIDE ID</p>
+                </div>
+                <div class="stat">
+                    <h3>30+</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>About Coach Chahindi</h2>
+            <p>Coach Chahindi Mbiu Muluda is Mombasa's premier chess coach with over 30 years of competitive experience. He plays for Mombasa Chess Club and Kilifi County Chess Association, and serves as a coach at Oshwal Academy. Renowned for his exceptional endgame expertise, Coach Chahindi has become a role model for chess players across the coast.</p>
+        </section>
+
+        <section id="services">
+            <h2>Chess Coaching Services</h2>
+            <div class="services-grid">
+                <div class="service">
+                    <h3>🏫 School & Institution Training</h3>
+                    <p>Comprehensive chess programs for schools and learning institutions. Group classes and tournament preparation.</p>
+                </div>
+                <div class="service">
+                    <h3>👨‍👩‍👧‍👦 Adult Chess Classes</h3>
+                    <p>Professional coaching for adult learners. Improve your game at any age with personalized lessons.</p>
+                </div>
+                <div class="service">
+                    <h3>🏠 Home Lessons</h3>
+                    <p>Convenient in-home chess training in Mombasa. Learn from the comfort of your home.</p>
+                </div>
+                <div class="service">
+                    <h3>🥇 Tournament Preparation</h3>
+                    <p>Specialized training for tournament success. Get ready to compete and win.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <h2>Tournament Victories</h2>
+            <div class="achievements">
+                <div class="achievement">🥇 1st Place - MCC Monthly Blitz November 2025</div>
+                <div class="achievement">🥇 1st Place - MCC Monthly Chess Tournament July 2024</div>
+                <div class="achievement">🥇 1st Place - MCC Monthly Rapid August 2025</div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; font-style: italic;">
+                Kenya Premiership League participant representing Mombasa Chess Club
+            </p>
+        </section>
+
+        <section id="coaching-experience">
+            <h2>Coaching Experience</h2>
+            <ul style="max-width: 800px; margin: 0 auto; padding-left: 20px;">
+                <li>Current coach at Oshwal Academy</li>
+                <li>Mombasa Chess Academy coach at Light International School (Nyali) - Saturday classes</li>
+                <li>Tournament preparation specialist</li>
+                <li>Endgame mastery instructor</li>
+            </ul>
+        </section>
+
+        <section class="cta" id="contact">
+            <h2>Ready to Elevate Your Chess Game?</h2>
+            <p>Book your first lesson today with Mombasa's top chess coach!</p>
+            <p>📱 <a href="https://wa.me/254722674633?text=Hi%20Coach%20Chahindi%2C%20I'm%20interested%20in%20chess%20lessons!" class="phone-link">Start WhatsApp Chat</a></p>
+        </section>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <div class="links">
+                <a href="https://lichess.org/@/Mbiu" class="link-btn" target="_blank">👑 Lichess Profile</a>
+                <a href="https://kilifichess.github.io" class="link-btn" target="_blank">🏛️ Kilifi Chess Assoc.</a>
+                <a href="https://mchessacademy.co.ke/" class="link-btn" target="_blank">📚 Mombasa Chess Academy</a>
+                <a href="https://www.facebook.com/share/1NCP7t3QSz/" class="link-btn" target="_blank">♟️ Mombasa Chess Club</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to sections
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
