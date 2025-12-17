@@ -1,1442 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Coach Chahindi Mbiu Muluda | Chess Coach</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Coach Chahindi Mbiu Muluda - Mombasa-based chess coach with 15+ years experience, FIDE rated 1815. Online & in-person chess lessons for schools, institutions, adults, and kids." />
-  <style>
-    :root {
-      --primary: #f5c451;
-      --primary-dark: #c79b2e;
-      --bg-dark: rgba(5, 10, 25, 0.92);
-      --bg-darker: rgba(0, 0, 0, 0.9);
-      --text-main: #f9f9f9;
-      --text-muted: #d0d0d0;
-      --accent: #22c55e;
-      --danger: #ef4444;
-      --card-bg: rgba(8, 16, 40, 0.96);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.75);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text-main);
-      background: #020617;
-      line-height: 1.6;
-      scroll-behavior: smooth;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    /* Background */
-    .page-bg {
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at top left, rgba(245, 196, 81, 0.28), transparent 60%),
-        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.22), transparent 60%),
-        url("https://res.cloudinary.com/dfmpym7ed/image/upload/v1765965644/unnamed_8_r8lxwu.jpg");
-      background-size: cover;
-      background-position: center;
-      filter: brightness(0.35) saturate(1.2);
-      z-index: -2;
-    }
-
-    .page-overlay {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), rgba(3, 7, 18, 0.98));
-      backdrop-filter: blur(6px);
-      z-index: -1;
-    }
-
-    /* Layout */
-    .wrapper {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 16px 42px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      border: 1px solid rgba(248, 250, 252, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 30% 0%, #f97316, #f59e0b 40%, #a16207 100%);
-      color: #020617;
-      font-weight: 800;
-      font-size: 20px;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
-    }
-
-    .brand-title {
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: 0.03em;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    nav {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    nav a {
-      font-size: 13px;
-      color: var(--text-muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: 0.15s ease;
-      backdrop-filter: blur(4px);
-    }
-
-    nav a:hover {
-      color: var(--primary);
-      border-color: rgba(248, 250, 252, 0.18);
-      background: rgba(15, 23, 42, 0.7);
-    }
-
-    nav a.cta-small {
-      border-color: rgba(248, 250, 252, 0.25);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e5e7eb;
-      font-weight: 500;
-    }
-
-    nav a.cta-small:hover {
-      background: #facc15;
-      border-color: #facc15;
-      color: #020617;
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
-      gap: 22px;
-      align-items: stretch;
-      margin-bottom: 30px;
-    }
-
-    .hero-main {
-      background: var(--bg-dark);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-      padding: 22px 22px 18px;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .hero-pill {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.8);
-      color: #e5e7eb;
-      backdrop-filter: blur(6px);
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.4));
-    }
-
-    .hero-pill.highlight {
-      border-color: rgba(250, 204, 21, 0.9);
-      color: #facc15;
-      background: radial-gradient(circle at 10% 0%, rgba(250, 204, 21, 0.16), rgba(15, 23, 42, 0.95));
-    }
-
-    .hero-title {
-      font-size: clamp(26px, 3vw, 32px);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 8px;
-    }
-
-    .hero-title span {
-      color: var(--primary);
-    }
-
-    .hero-sub {
-      font-size: 14px;
-      color: var(--text-muted);
-      max-width: 550px;
-      margin-bottom: 14px;
-    }
-
-    .hero-sub strong {
-      color: #e5e7eb;
-      font-weight: 600;
-    }
-
-    .hero-stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(148, 163, 184, 0.55);
-      font-size: 11px;
-      color: #e5e7eb;
-    }
-
-    .stat-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      background: radial-gradient(circle at 25% 0%, #facc15, #ea580c);
-      color: #020617;
-      font-weight: 800;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #9ca3af;
-    }
-
-    .stat-value {
-      font-weight: 600;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #facc15, #ea580c);
-      color: #020617;
-      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.8);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.95);
-    }
-
-    .btn-outline {
-      border-color: rgba(148, 163, 184, 0.8);
-      color: #e5e7eb;
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    .btn-outline:hover {
-      border-color: #facc15;
-      color: #facc15;
-      background: rgba(15, 23, 42, 0.98);
-    }
-
-    .btn-ghost {
-      border-color: transparent;
-      color: #9ca3af;
-      background: rgba(15, 23, 42, 0.6);
-    }
-
-    .btn-ghost:hover {
-      color: #e5e7eb;
-      border-color: rgba(148, 163, 184, 0.6);
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    .btn small {
-      font-size: 11px;
-      font-weight: 500;
-      opacity: 0.9;
-    }
-
-    .hero-note {
-      font-size: 11px;
-      color: #9ca3af;
-    }
-
-    .hero-note a {
-      color: #facc15;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .hero-note a:hover {
-      color: #fbbf24;
-    }
-
-    .hero-badge {
-      position: absolute;
-      right: 18px;
-      bottom: 16px;
-      font-size: 11px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(8, 47, 73, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.7);
-      color: #e0f2fe;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-badge span.dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #22c55e;
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
-    }
-
-    .hero-aside {
-      background: var(--bg-darker);
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(75, 85, 99, 0.9);
-      box-shadow: var(--shadow-soft);
-      padding: 18px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .coach-photo-wrap {
-      position: relative;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid rgba(248, 250, 252, 0.12);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
-    }
-
-    .coach-photo-wrap img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-
-    .photo-label {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #e5e7eb;
-      backdrop-filter: blur(5px);
-    }
-
-    .photo-label span.icon {
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 0%, #f97316, #facc15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      color: #020617;
-      font-weight: 800;
-    }
-
-    .coach-meta {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    .coach-meta-item {
-      padding: 7px 9px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(55, 65, 81, 0.9);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .coach-meta-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #9ca3af;
-    }
-
-    .coach-meta-value {
-      font-weight: 600;
-      color: #e5e7eb;
-    }
-
-    .tag-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .tag-chip {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      color: #e5e7eb;
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    .coach-locations {
-      font-size: 11px;
-      color: #9ca3af;
-      margin-top: 4px;
-    }
-
-    .coach-locations a {
-      color: #facc15;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 26px;
-    }
-
-    .section-card {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #e5e7eb;
-    }
-
-    .section-subtitle {
-      font-size: 12px;
-      color: #9ca3af;
-    }
-
-    .section-tag {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #facc15;
-    }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      font-size: 13px;
-    }
-
-    .service-card {
-      border-radius: 13px;
-      border: 1px solid rgba(75, 85, 99, 0.9);
-      background: radial-gradient(circle at 0 0, rgba(250, 204, 21, 0.09), rgba(15, 23, 42, 0.98));
-      padding: 10px 10px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .service-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .service-title {
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .service-badge {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.8);
-      color: #e5e7eb;
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    .service-body {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .service-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-      font-size: 11px;
-    }
-
-    .service-meta {
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(31, 41, 55, 0.9);
-      border: 1px solid rgba(75, 85, 99, 0.9);
-      color: #e5e7eb;
-    }
-
-    /* Achievements */
-    .achievements-layout {
-      display: grid;
-      grid-template-columns: 1.4fr 1.6fr;
-      gap: 14px;
-      font-size: 13px;
-    }
-
-    .achievement-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .achievement-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 6px 9px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.98);
-      border: 1px solid rgba(55, 65, 81, 0.95);
-    }
-
-    .achievement-main {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .achievement-title {
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .achievement-meta {
-      font-size: 11px;
-      color: #9ca3af;
-    }
-
-    .achievement-tag {
-      font-size: 10px;
-      color: #bbf7d0;
-      padding: 2px 6px;
-      border-radius: 999px;
-      border: 1px solid rgba(34, 197, 94, 0.8);
-      background: rgba(22, 101, 52, 0.85);
-      align-self: center;
-      white-space: nowrap;
-    }
-
-    .achievement-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .rating-card {
-      border-radius: 13px;
-      border: 1px solid rgba(55, 65, 81, 0.95);
-      background: radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.98));
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .rating-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-      align-items: center;
-    }
-
-    .rating-label {
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      font-size: 10px;
-      color: #9ca3af;
-    }
-
-    .rating-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: #e5e7eb;
-    }
-
-    .rating-pill {
-      font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(59, 130, 246, 0.8);
-      color: #bfdbfe;
-      background: rgba(30, 64, 175, 0.9);
-      display: inline-flex;
-      gap: 4px;
-      align-items: center;
-    }
-
-    .rating-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-    }
-
-    .rating-link {
-      padding: 3px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.8);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e5e7eb;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .rating-link span.icon {
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
-      background: #0ea5e9;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      color: #0b1120;
-      font-weight: 800;
-    }
-
-    /* Training focus */
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .focus-card {
-      border-radius: 12px;
-      border: 1px solid rgba(55, 65, 81, 0.95);
-      background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.1), rgba(15, 23, 42, 0.98));
-      padding: 9px 9px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .focus-title {
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .focus-body {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .focus-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 3px;
-      font-size: 10px;
-    }
-
-    .focus-tag {
-      padding: 2px 6px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.8);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e5e7eb;
-    }
-
-    /* Contact */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1.5fr 1.5fr;
-      gap: 12px;
-      font-size: 13px;
-    }
-
-    .contact-card {
-      border-radius: 13px;
-      border: 1px solid rgba(75, 85, 99, 0.9);
-      background: radial-gradient(circle at 0 0, rgba(250, 204, 21, 0.1), rgba(15, 23, 42, 0.98));
-      padding: 10px 11px 10px;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-    }
-
-    .contact-phone {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .contact-phone a {
-      color: #facc15;
-    }
-
-    .contact-note {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .contact-channels {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-      font-size: 11px;
-    }
-
-    .channel-pill {
-      padding: 3px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.9);
-      background: rgba(15, 23, 42, 0.95);
-      color: #e5e7eb;
-      display: inline-flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .channel-pill span.dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #22c55e;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: #9ca3af;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 7px 9px;
-      border-radius: 9px;
-      border: 1px solid rgba(55, 65, 81, 0.95);
-      background: rgba(15, 23, 42, 0.95);
-      color: #e5e7eb;
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-      transition: 0.12s ease;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: #facc15;
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.55);
-    }
-
-    textarea {
-      min-height: 72px;
-      resize: vertical;
-    }
-
-    .form-footnote {
-      font-size: 10px;
-      color: #6b7280;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(31, 41, 55, 0.95);
-      font-size: 11px;
-      color: #6b7280;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    footer a {
-      color: #9ca3af;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    footer a:hover {
-      color: #e5e7eb;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: minmax(0, 1.8fr);
-      }
-      .hero-aside {
-        order: -1;
-      }
-      .services-grid,
-      .focus-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .achievements-layout,
-      .contact-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      nav {
-        justify-content: flex-start;
-      }
-      .hero-main {
-        padding: 18px 14px 14px;
-      }
-      .hero-aside {
-        padding: 15px 13px 13px;
-      }
-      .services-grid,
-      .focus-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .wrapper {
-        padding-inline: 12px;
-      }
-      .hero-badge {
-        position: static;
-        margin-top: 4px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Chahindi Mbiu Muluda - Chess Master | Mombasa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://res.cloudinary.com/dfmpym7ed/image/upload/v1765965644/unnamed_8_r8lxwu.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #000;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.6);
+            color: #000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .coach-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .coach-image:hover {
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffd700;
+            display: block;
+        }
+
+        .services {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .achievements {
+            background: #ecf0f1;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .achievement {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .achievement:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-trophy {
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-item {
+            background: #ffd700;
+            color: #000;
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .phone-link {
+            color: #000;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        .chess-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
-  <div class="page-bg"></div>
-  <div class="page-overlay"></div>
-
-  <div class="wrapper">
-    <header>
-      <div class="brand">
-        <div class="brand-logo">CM</div>
-        <div>
-          <div class="brand-title">Coach Chahindi Mbiu Muluda</div>
-          <div class="brand-subtitle">Mombasa-based chess coach & endgame specialist</div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="chess-pattern"></div>
+        <div class="hero-content">
+            <h1>Coach Chahindi Mbiu Muluda</h1>
+            <p class="subtitle">FIDE 1815 | 15+ Years Experience | Endgame Master</p>
+            <a href="#contact" class="cta-button">Book Chess Lessons Now</a>
         </div>
-      </div>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#training">Training Focus</a>
-        <a href="#contact" class="cta-small">Book a session</a>
-      </nav>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero" id="top">
-      <div class="hero-main">
-        <div class="hero-pill-row">
-          <span class="hero-pill highlight">15+ years tournament experience</span>
-          <span class="hero-pill">Endgame specialist</span>
-          <span class="hero-pill">FIDE classical rating: 1815</span>
-        </div>
-        <h1 class="hero-title">
-          Chess coaching with <span>Coach Chahindi</span>
-        </h1>
-        <p class="hero-sub">
-          Coach <strong>Chahindi Mbiu Muluda</strong> is a Mombasa-based chess coach with over
-          <strong>15 years of competitive experience</strong>, a FIDE classical rating of
-          <strong>1815</strong>, and a reputation as a
-          <strong>strong endgame player</strong>. He is a player for
-          <strong>Mombasa Chess Club</strong> and an active member of
-          <strong>Kilifi County Chess Association</strong>, with multiple tournament victories
-          in Mombasa and Kilifi.
-        </p>
-        <div class="hero-stats-row">
-          <div class="stat-pill">
-            <div class="stat-icon">♟</div>
-            <div>
-              <div class="stat-label">Coaching</div>
-              <div class="stat-value">Schools · Institutions · Adults · Kids</div>
-            </div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-icon">🏆</div>
-            <div>
-              <div class="stat-label">League experience</div>
-              <div class="stat-value">Kenya Premiership League (Mombasa Chess Club)</div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-cta-row">
-          <a class="btn btn-primary" href="#contact">
-            Book coaching
-            <small>(Online · Mombasa home visits)</small>
-          </a>
-          <a class="btn btn-outline" href="https://lichess.org/@/Mbiu" target="_blank" rel="noopener">
-            View games on Lichess
-          </a>
-          <a class="btn btn-ghost" href="https://ratings.fide.com/profile/10815023" target="_blank" rel="noopener">
-            FIDE profile · ID 10815023
-          </a>
-        </div>
-        <p class="hero-note">
-          Available for <strong>online coaching worldwide</strong>, and
-          <strong>in-person coaching in Mombasa</strong> (home visits & schools).
-          Connect via WhatsApp on
-          <a href="https://wa.me/254722674633" target="_blank" rel="noopener">+254 722 674633</a>.
-        </p>
-        <div class="hero-badge">
-          <span class="dot"></span>
-          Now accepting new students for <strong>2026 season</strong>
-        </div>
-      </div>
-
-      <aside class="hero-aside">
-        <div class="coach-photo-wrap">
-          <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598260/IMG_20250816_141244_197_z5kcdo.jpg" alt="Coach Chahindi Mbiu Muluda" />
-          <div class="photo-label">
-            <span class="icon">♚</span>
-            Coach at Oshwal Academy & Mombasa Chess Academy
-          </div>
-        </div>
-        <div class="coach-meta">
-          <div class="coach-meta-item">
-            <span class="coach-meta-label">Current roles</span>
-            <span class="coach-meta-value">
-              Chess coach at Oshwal Academy Mombasa
-            </span>
-            <div class="tag-chip-row">
-              <span class="tag-chip">
-                Former coach at
-                <a href="https://mchessacademy.co.ke/" target="_blank" rel="noopener">Mombasa Chess Academy</a>
-                (Light International School, Nyali)
-              </span>
-            </div>
-          </div>
-          <div class="coach-meta-item">
-            <span class="coach-meta-label">Clubs & associations</span>
-            <span class="coach-meta-value">
-              Player for Mombasa Chess Club
-            </span>
-            <div class="tag-chip-row">
-              <span class="tag-chip">
-                <a href="https://www.facebook.com/share/1NCP7t3QSz/" target="_blank" rel="noopener">
-                  Mombasa Chess Club
-                </a>
-              </span>
-              <span class="tag-chip">
-                Member –
-                <a href="https://kilifichess.github.io" target="_blank" rel="noopener">
-                  Kilifi County Chess Association
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-        <p class="coach-locations">
-          Based in <strong>Mombasa, Kenya</strong>. Coaching students from
-          <strong>Oshwal Academy</strong>, Light International School (via
-          <a href="https://mchessacademy.co.ke/" target="_blank" rel="noopener">Mombasa Chess Academy</a>),
-          and other schools and homes across Mombasa and Kilifi.
-        </p>
-      </aside>
     </section>
 
-    <!-- Services -->
-    <section id="services">
-      <div class="section-card">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Coaching services</div>
-            <h2 class="section-title">How you can train with Coach Chahindi</h2>
-          </div>
-          <p class="section-subtitle">
-            Structured chess coaching tailored for schools, institutions, adults, and young learners.
-          </p>
-        </div>
-
-        <div class="services-grid">
-          <div class="service-card">
-            <div class="service-header">
-              <div class="service-title">School & institution programs</div>
-              <span class="service-badge">Group training</span>
-            </div>
-            <p class="service-body">
-              Customized chess programs for schools and institutions, including weekly clubs,
-              curriculum-based classes, and tournament preparation for school teams.
-            </p>
-            <div class="service-meta-row">
-              <span class="service-meta">Ideal for: schools & colleges</span>
-              <span class="service-meta">On-site in Mombasa & Kilifi</span>
-            </div>
-          </div>
-
-          <div class="service-card">
-            <div class="service-header">
-              <div class="service-title">Online coaching (1–1 & groups)</div>
-              <span class="service-badge">Worldwide</span>
-            </div>
-            <p class="service-body">
-              Live online lessons using Lichess and video calls. Suitable for both children and adults,
-              from beginners to intermediate level players looking to build solid fundamentals and
-              practical endgame strength.
-            </p>
-            <div class="service-meta-row">
-              <span class="service-meta">Platform: Lichess & video call</span>
-              <span class="service-meta">Flexible time zones</span>
-            </div>
-          </div>
-
-          <div class="service-card">
-            <div class="service-header">
-              <div class="service-title">Home visits in Mombasa</div>
-              <span class="service-badge">In-person</span>
-            </div>
-            <p class="service-body">
-              Private, in-person lessons from the comfort of your home for learners based in
-              Mombasa. Perfect for families and serious juniors preparing for competitive play.
-            </p>
-            <div class="service-meta-row">
-              <span class="service-meta">Area: Mombasa & surroundings</span>
-              <span class="service-meta">Kids & adults welcome</span>
-            </div>
-          </div>
-
-          <div class="service-card">
-            <div class="service-header">
-              <div class="service-title">Tournament preparation</div>
-              <span class="service-badge">Competitive edge</span>
-            </div>
-            <p class="service-body">
-              Focused preparation for upcoming events: opening selection, game analysis,
-              practical endgame drills, and psychological readiness for local and national tournaments.
-            </p>
-            <div class="service-meta-row">
-              <span class="service-meta">Local & national events</span>
-              <span class="service-meta">Individual & team prep</span>
-            </div>
-          </div>
-
-          <div class="service-card">
-            <div class="service-header">
-              <div class="service-title">Adult improvement classes</div>
-              <span class="service-badge">Adult friendly</span>
-            </div>
-            <p class="service-body">
-              Structured training for adults returning to chess or starting fresh. Practical study
-              plans, endgame understanding, and time management for long games and rapid formats.
-            </p>
-            <div class="service-meta-row">
-              <span class="service-meta">Beginner to club level</span>
-              <span class="service-meta">Flexible schedule</span>
-            </div>
-          </div>
-
-          <div class="service-card">
-            <div class="service-header">
-              <div class="service-title">Kids & junior development</div>
-              <span class="service-badge">Foundations</span>
-            </div>
-            <p class="service-body">
-              Building strong fundamentals for young players: tactics, basic openings,
-              key endgames, and discipline at the board, using examples from Coach’s own games.
-            </p>
-            <div class="service-meta-row">
-              <span class="service-meta">Ages 6+</span>
-              <span class="service-meta">Beginner-friendly</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Achievements & ratings -->
-    <section id="achievements">
-      <div class="section-card">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Results & experience</div>
-            <h2 class="section-title">Tournament achievements & ratings</h2>
-          </div>
-          <p class="section-subtitle">
-            Proven performance in local circuits and national league play.
-          </p>
-        </div>
-
-        <div class="achievements-layout">
-          <div>
-            <ul class="achievement-list">
-              <li class="achievement-item">
-                <div class="achievement-main">
-                  <div class="achievement-title">MCC Monthly Blitz – November 2025</div>
-                  <div class="achievement-meta">
-                    1st place · Mombasa Chess Club · Blitz format
-                  </div>
-                </div>
-                <span class="achievement-tag">Champion</span>
-              </li>
-
-              <li class="achievement-item">
-                <div class="achievement-main">
-                  <div class="achievement-title">MCC Monthly Rapid – August 2025</div>
-                  <div class="achievement-meta">
-                    1st place · Mombasa Chess Club · Rapid time control
-                  </div>
-                </div>
-                <span class="achievement-tag">Champion</span>
-              </li>
-
-              <li class="achievement-item">
-                <div class="achievement-main">
-                  <div class="achievement-title">MCC Monthly Chess Tournament – July 2024</div>
-                  <div class="achievement-meta">
-                    1st place · Mombasa Chess Club · Classical/standard event
-                  </div>
-                </div>
-                <span class="achievement-tag">Champion</span>
-              </li>
-            </ul>
-            <p class="achievement-note">
-              Beyond local events, Coach Chahindi has participated in the
-              <strong>Kenya Premiership League</strong>, representing
-              <strong>Mombasa Chess Club</strong>, and has been a consistent performer
-              in both Mombasa and Kilifi county tournaments.
-            </p>
-          </div>
-
-          <div class="rating-card">
-            <div class="rating-row">
-              <div>
-                <div class="rating-label">FIDE rating</div>
-                <div class="rating-value">1815</div>
-              </div>
-              <span class="rating-pill">
-                Classical
-              </span>
-            </div>
-            <div class="rating-row">
-              <div>
-                <div class="rating-label">FIDE ID</div>
-                <div class="rating-value" style="font-size:15px;">10815023</div>
-              </div>
-              <a class="rating-link" href="https://ratings.fide.com/profile/10815023" target="_blank" rel="noopener">
-                <span class="icon">F</span>
-                View FIDE profile
-              </a>
-            </div>
-            <div class="rating-row" style="margin-top:4px;">
-              <div>
-                <div class="rating-label">Lichess</div>
-                <div style="font-size:13px;font-weight:500;">
-                  Username:
-                  <a href="https://lichess.org/@/Mbiu" target="_blank" rel="noopener">@mbiu</a>
-                </div>
-              </div>
-              <a class="rating-link" href="https://lichess.org/@/Mbiu" target="_blank" rel="noopener">
-                <span class="icon">L</span>
-                Watch games on Lichess
-              </a>
-            </div>
-            <p style="font-size:11px;color:#9ca3af;margin-top:4px;">
-              Students often study annotated examples from Coach’s own tournament games
-              to understand practical endgame play and decision-making under pressure.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Training focus -->
-    <section id="training">
-      <div class="section-card">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Training approach</div>
-            <h2 class="section-title">What you will work on</h2>
-          </div>
-          <p class="section-subtitle">
-            Practical, game-based coaching with a strong focus on endgames and decision-making.
-          </p>
-        </div>
-
-        <div class="focus-grid">
-          <div class="focus-card">
-            <div class="focus-title">Endgame mastery</div>
-            <p class="focus-body">
-              Convert advantages, save difficult positions, and understand essential theoretical
-              endgames. Sessions include practical rook endings, minor-piece endings, and king-and-pawn
-              technique tailored to your level.
-            </p>
-            <div class="focus-tags">
-              <span class="focus-tag">Practical rook endings</span>
-              <span class="focus-tag">King & pawn basics</span>
-              <span class="focus-tag">Defensive resources</span>
-            </div>
-          </div>
-
-          <div class="focus-card">
-            <div class="focus-title">Game analysis & habits</div>
-            <p class="focus-body">
-              Review your own games move by move, identify typical mistakes, and build healthy
-              thinking habits at the board. Emphasis on time management, calculation, and learning
-              from every tournament you play.
-            </p>
-            <div class="focus-tags">
-              <span class="focus-tag">Post-game review</span>
-              <span class="focus-tag">Thinking process</span>
-              <span class="focus-tag">Blunder reduction</span>
-            </div>
-          </div>
-
-          <div class="focus-card">
-            <div class="focus-title">Opening & tournament prep</div>
-            <p class="focus-body">
-              Build a solid, practical opening repertoire suited to your style, alongside specific
-              preparation for upcoming events in Mombasa, Kilifi and beyond, including the Kenya
-              league structure.
-            </p>
-            <div class="focus-tags">
-              <span class="focus-tag">Repertoire building</span>
-              <span class="focus-tag">Pre-game routines</span>
-              <span class="focus-tag">Local event prep</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <div class="section-card">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Contact & bookings</div>
-            <h2 class="section-title">Book a coaching session</h2>
-          </div>
-          <p class="section-subtitle">
-            Reach out directly via WhatsApp or use the form below to request a callback.
-          </p>
-        </div>
-
-        <div class="contact-layout">
-          <div class="contact-card">
-            <div class="contact-row">
-              <div class="contact-phone">
-                Phone & WhatsApp:
-                <a href="https://wa.me/254722674633" target="_blank" rel="noopener">
-                  +254 722 674633
-                </a>
-              </div>
-              <p class="contact-note">
-                You can send a WhatsApp message with your name, location, preferred
-                coaching mode (online / school / home visit), and playing level.
-              </p>
-              <div class="contact-channels">
-                <span class="channel-pill">
-                  <span class="dot"></span>
-                  WhatsApp (fastest response)
-                </span>
-                <span class="channel-pill">Language: English & Swahili</span>
-                <span class="channel-pill">Based in Mombasa, Kenya</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-card" style="background:rgba(15,23,42,0.98);">
-            <form class="contact-form">
-              <div class="field-row">
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Master Chess Coach from Mombasa</h2>
+            <div class="about-content">
+                <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598260/IMG_20250816_141244_197_z5kcdo.jpg" 
+                     alt="Coach Chahindi Mbiu Muluda" class="coach-image">
                 <div>
-                  <label for="name">Name</label>
-                  <input id="name" type="text" placeholder="Your full name" />
-                </div>
-                <div>
-                  <label for="email">Email</label>
-                  <input id="email" type="email" placeholder="you@example.com" />
-                </div>
-              </div>
+                    <p>Coach Chahindi is a renowned chess master based in Mombasa with over <strong>15 years of competitive experience</strong>. He currently coaches at <a href="https://mchessacademy.co.ke/" target="_blank">Mombasa Chess Academy</a> and <strong>Light International School in Nyali</strong> every Saturday.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">1815</span>
+                            FIDE Classical Rating
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">10815023</span>
+                            FIDE ID
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            Years Experience
+                        </div>
+                    </div>
 
-              <div class="field-row">
-                <div>
-                  <label for="location">Location</label>
-                  <input id="location" type="text" placeholder="e.g. Mombasa, Kilifi, Nairobi, Online" />
+                    <p>Active player for <a href="https://www.facebook.com/share/1NCP7t3QSz/" target="_blank">Mombasa Chess Club</a> and <a href="https://kilifichess.github.io" target="_blank">Kilifi County Chess Association</a>. <a href="https://lichess.org/@/Mbiu" target="_blank">View his Lichess profile</a>.</p>
                 </div>
-                <div>
-                  <label for="mode">Preferred mode</label>
-                  <select id="mode">
-                    <option>Online coaching</option>
-                    <option>School / institution program</option>
-                    <option>Home visit (Mombasa)</option>
-                    <option>Adult 1–1 training</option>
-                    <option>Kids / junior coaching</option>
-                    <option>Tournament preparation</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="message">Message</label>
-                <textarea id="message" placeholder="Tell Coach your current level and what you want to improve."></textarea>
-              </div>
-
-              <button type="button" class="btn btn-primary" onclick="alert('This form is a static demo. Please contact Coach directly via WhatsApp: +254 722 674633');">
-                Send request (demo)
-              </button>
-              <p class="form-footnote">
-                This is a static form for demonstration. To confirm a session,
-                please call or WhatsApp <strong>+254 722 674633</strong>.
-              </p>
-            </form>
-          </div>
+            </div>
         </div>
-      </div>
     </section>
 
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Professional Chess Coaching Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-school"></i></div>
+                    <h3>School & Institutions</h3>
+                    <p>Complete chess programs for schools, academies, and corporate teams. Age-appropriate curriculum for beginners to advanced players.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-users"></i></div>
+                    <h3>Group Classes</h3>
+                    <p>Interactive group sessions for adults and kids. Maximum 8 students per class for personalized attention and maximum learning.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Home Lessons</h3>
+                    <p>Personalized one-on-one coaching at your home. Perfect for serious players who want intensive training in a comfortable environment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Tournament Prep</h3>
+                    <p>Specialized training for tournament success. Opening preparation, middlegame plans, and endgame mastery for competitive play.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title">Tournament Victories</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 50px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Champion of multiple Mombasa Chess Club tournaments:
+            </p>
+            <div class="achievements-grid">
+                <div class="achievement">
+                    <div class="achievement-trophy"><i class="fas fa-crown"></i></div>
+                    <h3>1st Place</h3>
+                    <p><strong>MCC Monthly Blitz</strong><br>November 2025</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-trophy"><i class="fas fa-crown"></i></div>
+                    <h3>1st Place</h3>
+                    <p><strong>MCC Monthly Chess</strong><br>July 2024</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-trophy"><i class="fas fa-crown"></i></div>
+                    <h3>1st Place</h3>
+                    <p><strong>MCC Monthly Rapid</strong><br>August 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Improve Your Chess?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Contact Coach Chahindi today for personalized chess training</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <div style="font-size: 1.1rem; margin-bottom: 10px;">Call / WhatsApp</div>
+                        <a href="tel:+254722674633" class="phone-link">+254 722 674633</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Mombasa Based</h3>
+                    <p>Serving Mombasa, Kilifi & surrounding areas<br>Home visits available</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Flexible Schedule</h3>
+                    <p>Available for:<br>- Weekends (Nyali)<br>- Evenings<br>- School holidays</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-      <span>
-        © <span id="year"></span> Coach Chahindi Mbiu Muluda. All rights reserved.
-      </span>
-      <span>
-        Player for
-        <a href="https://www.facebook.com/share/1NCP7t3QSz/" target="_blank" rel="noopener">
-          Mombasa Chess Club
-        </a>
-        · Member of
-        <a href="https://kilifichess.github.io" target="_blank" rel="noopener">
-          Kilifi County Chess Association
-        </a>
-        · Powered by Lichess:
-        <a href="https://lichess.org/@/Mbiu" target="_blank" rel="noopener">@mbiu</a>
-      </span>
+        <div class="container">
+            <p>&copy; 2025 Coach Chahindi Mbiu Muluda. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://lichess.org/@/Mbiu" target="_blank"><i class="fab fa-chess"></i></a>
+                <a href="https://mchessacademy.co.ke/" target="_blank"><i class="fas fa-school"></i> Mombasa Chess Academy</a>
+                <a href="https://kilifichess.github.io" target="_blank"><i class="fas fa-trophy"></i> Kilifi Chess</a>
+                <a href="https://www.facebook.com/share/1NCP7t3QSz/" target="_blank"><i class="fab fa-facebook"></i> Mombasa Chess Club</a>
+            </div>
+        </div>
     </footer>
-  </div>
 
-  <script>
-    // Set current year in footer
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add chessboard pattern animation
+        const chessPattern = document.querySelector('.chess-pattern');
+        if (chessPattern) {
+            const chessboard = document.createElement('canvas');
+            chessPattern.appendChild(chessboard);
+            // Simple chess pattern animation could be added here
+        }
+    </script>
 </body>
 </html>
